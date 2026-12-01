@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../2026.Tests/2026.Tests.csproj" />
+  <Project Path="../utility/utility.csproj" />
+  <Project Path="2026.csproj" />
+</Solution>
