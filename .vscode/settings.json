@@ -1,3 +1,4 @@
 {
-    "dotnet.defaultSolution": "2026/2026.slnx"
+    "dotnet.defaultSolution": "2026/2026.slnx",
+    "chat.disableAIFeatures": true
 }
