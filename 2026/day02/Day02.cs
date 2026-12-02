@@ -24,11 +24,11 @@ public class Day02 : IDay
                 skips++;
             else if(i != 0)
             {
-                stepCounter -= (1+skips);
+                stepCounter -= 1+skips;
                 skips = 0;
             }
             
-            // Next waypoint in the sequence
+            // Next farthest waypoint in the sequence
             waypointIndex--;
             if (waypointIndex < 0)
                 waypointIndex = waypoints.Length - 1;
@@ -58,6 +58,3 @@ public class Day02 : IDay
     }
 
 }
-
-// xxxxxx
-// 1---1-

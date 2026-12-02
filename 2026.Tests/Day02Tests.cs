@@ -17,7 +17,12 @@ public class Day02Tests
     [InlineData("vrvbvg", "33")]
     [InlineData("groovyyoyo", "55")]
     [InlineData("roygbvroygbvroygbv", "103")]
-    public void Part2Test(string program, string expected) =>
+    public void Part2TestExampledata(string program, string expected) =>
         Assert.Equal(expected, _day.Part2([program]));
+
+    [Theory]
+    [InlineData("input.txt", "6445")]
+    public void Part2InputTest(string file, string expected) =>
+        Assert.Equal(expected, _day.Part2(TestHelper.ReadInput(file, _day)));
     
 }
