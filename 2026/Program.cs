@@ -9,7 +9,7 @@ if (args.Length is < 1 or > 2 ||
     return 1;
 }
 
-var type = Assembly.GetExecutingAssembly().GetType($"aoc._2026.day{day:D2}");
+var type = Assembly.GetExecutingAssembly().GetType($"aoc._2026.Day{day:D2}");
 
 if (type is null || !typeof(IDay).IsAssignableFrom(type))
 {
