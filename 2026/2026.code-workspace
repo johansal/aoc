@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../2026.Tests"
+		},
+		{
+			"path": "../utility"
+		}
+	],
+	"settings": {}
+}
