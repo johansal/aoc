@@ -18,7 +18,7 @@ public class Day03Tests
 
     [Theory]
     [InlineData("test6.txt", "196")]
-    //[InlineData("input.txt", "x")]
+    [InlineData("input.txt", "1252")]
     public void Part2Test(string file, string expected) =>
         Assert.Equal(expected, _day.Part2(TestHelper.ReadInput(file, _day)));
 
