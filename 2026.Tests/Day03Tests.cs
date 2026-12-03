@@ -15,18 +15,11 @@ public class Day03Tests
     [InlineData("input.txt", "325")]
     public void Part1Test(string file, string expected) =>
         Assert.Equal(expected, _day.Part1(TestHelper.ReadInput(file, _day)));
-/*
-    [Theory]
-    [InlineData("rybryb", "32")]
-    [InlineData("vrvbvg", "33")]
-    [InlineData("groovyyoyo", "55")]
-    [InlineData("roygbvroygbvroygbv", "103")]
-    public void Part2TestExampledata(string program, string expected) =>
-        Assert.Equal(expected, _day.Part2([program]));
 
     [Theory]
-    [InlineData("input.txt", "6445")]
-    public void Part2InputTest(string file, string expected) =>
+    [InlineData("test6.txt", "196")]
+    //[InlineData("input.txt", "x")]
+    public void Part2Test(string file, string expected) =>
         Assert.Equal(expected, _day.Part2(TestHelper.ReadInput(file, _day)));
-*/
+
 }
