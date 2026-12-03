@@ -6,7 +6,7 @@ public class Day03 : IDay
 {
     public string Part1(string[] lines)
     {
-        var trees = GridHelper.MapLegends('#', lines).ToHashSet();
+        var trees = GridHelper.MapLegends('#', lines);
         List<List<Point>> squares = [];
         foreach (var tree in trees)
         {
@@ -35,35 +35,14 @@ public class Day03 : IDay
             }
         }
         return squares.Count.ToString();
+
+        //works with helper but is slower
+        //return GridHelper.MapSquares(GridHelper.MapLegends('#', lines), false).Count.ToString();
     }
 
     public string Part2(string[] lines)
     {
-        List<Point> trees = GridHelper.MapLegends('#', lines);
-        var treePositions = trees.ToHashSet();
-        List<List<Point>> squares = [];
-        for (int i = 0; i < trees.Count - 3; i++)
-        {
-            for (int j = i + 1; j < trees.Count; j++)
-            {
-                var t = trees[i];
-                var t2 = trees[j];
-
-                //if t and t2 are points of square 
-                // there has to be t3 and t4 to form a square with t and t2
-                int dY = t2.Y - t.Y;
-                int dX = t2.X - t.X;
-                // t3 and t4 would be (t.Y + dX, t.X - dY) and (t2.Y + dX, t2.X - dY) for a square
-                var t3 = new Point { Y = t.Y + dX, X = t.X - dY };
-                var t4 = new Point { Y = t2.Y + dX, X = t2.X - dY };
-                if (treePositions.Contains(t3) && treePositions.Contains(t4) &&
-                    !squares.Any(s => s.Contains(t) && s.Contains(t2) && s.Contains(t3) && s.Contains(t4)))
-                {
-                    squares.Add([t, t2, t3, t4]);
-                }
-            }
-        }
-        return squares.Count.ToString();
+        return GridHelper.MapSquares(GridHelper.MapLegends('#', lines), true).Count.ToString();
     }
 
 }
