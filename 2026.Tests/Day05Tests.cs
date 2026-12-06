@@ -1,0 +1,34 @@
+﻿using aoc.utility;
+
+namespace aoc._2026.Tests;
+
+public class Day05Tests
+{
+    private IDay _day = new Day05();
+
+    [Theory]
+    [InlineData("[9]", "0", "9")]
+    [InlineData("[9]", "8", "89")]
+    [InlineData("[*9]", "0", "0")]
+    [InlineData("[*9]", "1", "9")]
+    [InlineData("[/2]", "0", "0")]
+    [InlineData("[/2]", "13", "6")]
+    [InlineData("[1->9]", "0", "0")]
+    [InlineData("[1->9]", "101", "909")]
+    [InlineData("[oct]", "123", "173")]
+    [InlineData("[oct]", "173", "255")]
+    [InlineData("[bksp]", "0", "0")]
+    [InlineData("[bksp]", "10", "1")]
+    public void ButtonActionTest(string button, string current, string expected) =>
+        Assert.Equal(expected, Day05.Action(current, button));
+
+    [Theory]
+    [InlineData("test.txt", "4268")]
+    public void Part1Test(string file, string expected) =>
+        Assert.Equal(expected, _day.Part1(TestHelper.ReadInput(file, _day)));
+
+    [Theory]
+    [InlineData("test.txt", "2")]
+    public void Part2Test(string file, string expected) =>
+        Assert.Equal(expected, _day.Part2(TestHelper.ReadInput(file, _day)));
+}
