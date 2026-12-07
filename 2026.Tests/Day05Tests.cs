@@ -17,6 +17,7 @@ public class Day05Tests
     [InlineData("[1->9]", "101", "909")]
     [InlineData("[oct]", "123", "173")]
     [InlineData("[oct]", "173", "255")]
+    [InlineData("[oct]", "0", "0")]
     [InlineData("[bksp]", "0", "0")]
     [InlineData("[bksp]", "10", "1")]
     public void ButtonActionTest(string button, string current, string expected) =>
@@ -31,4 +32,14 @@ public class Day05Tests
     [InlineData("test.txt", "2")]
     public void Part2Test(string file, string expected) =>
         Assert.Equal(expected, _day.Part2(TestHelper.ReadInput(file, _day)));
+
+    [Theory]
+    [InlineData(0, "000", false)]
+    [InlineData(0, "001", true)]
+    [InlineData(0, "000111", false)]
+    public void Test(int i, string key, bool expected)
+    {
+        var nextKey = key + i.ToString();
+        Assert.Equal(expected, (nextKey.Length - nextKey.Replace(i.ToString(), "").Length) <= 3);
+    }
 }

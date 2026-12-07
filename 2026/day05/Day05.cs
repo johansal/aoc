@@ -9,23 +9,65 @@ public class Day05 : IDay
     {
         var buttons = lines[0].Split(' ');
 
+        Dictionary<string, string> combos = [];
+        HashSet<string> tested = [""];
+        HashSet<int> values = [0];
+        combos[""] = "0";
 
-        
-        return buttons.Length.ToString();
+        combos = PressButton(buttons, combos);
+        bool newValue = true;
+        while(combos.Count > 0 && newValue)
+        {
+            newValue = false;
+            foreach (var kvp in combos)
+            {
+                
+                if (!tested.Contains(kvp.Key) && !values.Contains(int.Parse(kvp.Value)))
+                {
+                    Console.WriteLine($"New combo found: {kvp.Key} -> {kvp.Value}");
+                    newValue = true;
+                    tested.Add(kvp.Key);
+                    values.Add(int.Parse(kvp.Value));
+                }
+            }
+            combos = PressButton(buttons, combos);
+        }
+ 
+        return values.Sum().ToString();
     }
     public string Part2(string[] lines) => "2";
 
+    private Dictionary<string, string> PressButton(string[] buttons, Dictionary<string, string> combos)
+    {
+        Dictionary<string, string> pressedButtons = [];
+        foreach (var combo in combos)
+        {
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                var nextKey = combo.Key + i.ToString();
+                //if((nextKey.Length - nextKey.Replace(i.ToString(), "").Length) <= 3)
+                if(nextKey.Length <= 3)
+                {
+                    var nextValue = Action(combo.Value, buttons[i]);
+                    pressedButtons[nextKey] = nextValue;
+                }
+            }
+        }
+        return pressedButtons;
+    }
+
     public static string Action(string value, string button)
     {
-        return button switch
+        // Generic buttons: ["[A]", "[*A]", "[/A]", "[A->B]", "[oct]", "[bksp]"];
+        var mask = Array.FindIndex(["*", "/", "->", "[oct]", "[bksp]"], button.Contains);
+        return mask switch
         {
-            "[9]" => value == "0" ? "9" : value + "9",
-            "[*9]" => (int.Parse(value) * 9).ToString(),
-            "[/2]" => (int.Parse(value) / 2).ToString(),
-            "[1->9]" => value.Replace('1','9'),
-            "[oct]" => Octals.DecToOct(value),
-            "[bksp]" => value.Length == 1 ? "0" : value[0..^1],
-            _ => throw new NotImplementedException(button),
+            0 => (int.Parse(value) * int.Parse(button[2].ToString())).ToString(),
+            1 => (int.Parse(value) / int.Parse(button[2].ToString())).ToString(),
+            2 => value.Replace(button[1],button[4]),
+            3 => Octals.DecToOct(value),
+            4 => value.Length == 1 ? "0" : value[0..^1],
+            _ =>  value == "0" ? button[1].ToString() : value + button[1]
         };
     }
     

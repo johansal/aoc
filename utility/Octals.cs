@@ -25,6 +25,7 @@ public class Octals
         Therefore, 125 = 175.
         */
         int dec = int.Parse(decimalValue);
+        if (dec == 0) return "0";
         string octal = "";
         bool findMaxPower = true;
         int power = 0;
