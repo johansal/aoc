@@ -23,9 +23,9 @@ public class Day05Tests
         Assert.Equal(expected, Day05.Action(current, button));
 
     [Theory]
-    [InlineData("test.txt", "4268")]
-    public void Part1Test(string file, string expected) =>
-        Assert.Equal(expected, _day.Part1(TestHelper.ReadInput(file, _day)));
+    [InlineData("[9] [*9] [/2] [1->9] [oct] [bksp]", "4268")]
+    public void Part1Test(string input, string expected) =>
+        Assert.Equal(expected, _day.Part1([input]));
 
     [Theory]
     [InlineData("test.txt", "2")]
