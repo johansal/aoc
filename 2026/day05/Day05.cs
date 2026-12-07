@@ -5,16 +5,17 @@ namespace aoc._2026;
 
 public class Day05 : IDay
 {
-    public string Part1(string[] lines)
-    {
-        var buttons = lines[0].Split(' ');
+    public string Part1(string[] lines) => Works(lines[0].Split(' '), 3, int.MaxValue);
+    public string Part2(string[] lines) => Works(lines[0].Split(' '), int.MaxValue, 4);
 
+    private string Works(string[] buttons, int maxComboLength, int maxValueLength)
+    {
         Dictionary<string, string> combos = [];
         HashSet<string> tested = [""];
         HashSet<int> values = [0];
         combos[""] = "0";
 
-        combos = PressButton(buttons, combos);
+        combos = PressButton(buttons, combos, maxComboLength);
         bool newValue = true;
         while(combos.Count > 0 && newValue)
         {
@@ -24,20 +25,20 @@ public class Day05 : IDay
                 
                 if (!tested.Contains(kvp.Key) && !values.Contains(int.Parse(kvp.Value)))
                 {
-                    Console.WriteLine($"New combo found: {kvp.Key} -> {kvp.Value}");
-                    newValue = true;
                     tested.Add(kvp.Key);
-                    values.Add(int.Parse(kvp.Value));
+                    if(kvp.Value.Length <= maxValueLength)
+                    {
+                        newValue = true;
+                        values.Add(int.Parse(kvp.Value));
+                    }
                 }
             }
-            combos = PressButton(buttons, combos);
+            combos = PressButton(buttons, combos, maxComboLength);
         }
  
         return values.Sum().ToString();
     }
-    public string Part2(string[] lines) => "2";
-
-    private Dictionary<string, string> PressButton(string[] buttons, Dictionary<string, string> combos)
+    private Dictionary<string, string> PressButton(string[] buttons, Dictionary<string, string> combos, int maxComboLength)
     {
         Dictionary<string, string> pressedButtons = [];
         foreach (var combo in combos)
@@ -46,7 +47,7 @@ public class Day05 : IDay
             {
                 var nextKey = combo.Key + i.ToString();
                 //if((nextKey.Length - nextKey.Replace(i.ToString(), "").Length) <= 3)
-                if(nextKey.Length <= 3)
+                if(nextKey.Length <= maxComboLength)
                 {
                     var nextValue = Action(combo.Value, buttons[i]);
                     pressedButtons[nextKey] = nextValue;
