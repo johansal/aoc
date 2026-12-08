@@ -1,36 +1,73 @@
-using System.Reflection;
 using aoc.utility;
 
 namespace aoc._2026;
 
 public class Day05 : IDay
 {
-    public string Part1(string[] lines) => Works(lines[0].Split(' '), 3, int.MaxValue);
-    public string Part2(string[] lines) => Works(lines[0].Split(' '), int.MaxValue, 4);
+    public string Part1(string[] lines) => Works(lines[0].Split(' '), 3);
+    public string Part2(string[] lines) => Works2(lines[0].Split(' '), 4);
 
-    private string Works(string[] buttons, int maxComboLength, int maxValueLength)
+    private string Works2(string[] buttons, int maxValueLength)
+    {
+        HashSet<string> values = ["0"];
+        HashSet<string> tmpValues = PressAllButtons("0", buttons, maxValueLength);
+        HashSet<string> newValues = [];
+
+        bool newValue = true;
+        while (newValue)
+        {
+            newValue = false;
+            newValues = [];
+            foreach (var value in tmpValues)
+            {
+                if (values.Add(value))
+                {
+                    newValue = true;
+                    newValues.Add(value);
+                }
+            }
+            tmpValues = [];
+            foreach (var value in newValues)
+            {
+                tmpValues.UnionWith(PressAllButtons(value, buttons, maxValueLength));
+            }
+        }
+
+        return values.Sum(int.Parse).ToString();
+    }
+
+    private HashSet<string> PressAllButtons(string currentValue, string[] buttons, int maxValueLength)
+    {
+        HashSet<string> newValues = [];
+        foreach (var button in buttons)
+        {
+            var nextValue = Action(currentValue, button);
+            if (nextValue.Length <= maxValueLength && newValues.Add(nextValue))
+            {
+                // Do nothing, just add to newValues
+            }
+        }
+        return newValues;
+    }
+
+    private string Works(string[] buttons, int maxComboLength)
     {
         Dictionary<string, string> combos = [];
-        HashSet<string> tested = [""];
         HashSet<int> values = [0];
         combos[""] = "0";
 
         combos = PressButton(buttons, combos, maxComboLength);
         bool newValue = true;
-        while(combos.Count > 0 && newValue)
+        while(newValue)
         {
             newValue = false;
             foreach (var kvp in combos)
             {
                 
-                if (!tested.Contains(kvp.Key) && !values.Contains(int.Parse(kvp.Value)))
+                if (!values.Contains(int.Parse(kvp.Value)))
                 {
-                    tested.Add(kvp.Key);
-                    if(kvp.Value.Length <= maxValueLength)
-                    {
-                        newValue = true;
-                        values.Add(int.Parse(kvp.Value));
-                    }
+                    newValue = true;
+                    values.Add(int.Parse(kvp.Value));
                 }
             }
             combos = PressButton(buttons, combos, maxComboLength);
@@ -46,7 +83,6 @@ public class Day05 : IDay
             for (int i = 0; i < buttons.Length; i++)
             {
                 var nextKey = combo.Key + i.ToString();
-                //if((nextKey.Length - nextKey.Replace(i.ToString(), "").Length) <= 3)
                 if(nextKey.Length <= maxComboLength)
                 {
                     var nextValue = Action(combo.Value, buttons[i]);
