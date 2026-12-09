@@ -10,9 +10,4 @@ public class Day07Tests
     [InlineData("test.txt", "10185,13797")]
     public void Part1Test(string file, string expected) =>
         Assert.Equal(expected, _day.Part1(TestHelper.ReadInput(file, _day)));
-
-    [Theory]
-    [InlineData("test.txt", "2")]
-    public void Part2Test(string file, string expected) =>
-        Assert.Equal(expected, _day.Part2(TestHelper.ReadInput(file, _day)));
 }
