@@ -11,6 +11,7 @@ public class Day07 : IDay
     public string Part2(string[] lines) => GaussianSolve(lines,"X");
 
     // Gaussian elimination solver for 2D coordinates.
+    // TODO: add to utility library
     public string GaussianSolve(string[] lines, string target)
     {
         static (BigInteger x, BigInteger y) ParsePair(string text)
