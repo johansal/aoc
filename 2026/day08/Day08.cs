@@ -1,5 +1,4 @@
 using aoc.utility;
-using System.Numerics;
 
 namespace aoc._2026;
 

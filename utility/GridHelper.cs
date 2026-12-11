@@ -21,6 +21,28 @@ public static class GridHelper
         }
         return legends;
     }
+    /// <summary>
+    /// Maps all occurrences of the specified legend characters in the grid and returns their coordinates grouped by legend.
+    /// </summary>
+    /// <param name="legends">The array of legend characters to search for in the grid.</param>
+    /// <param name="grid">The grid represented as an array of strings.</param>
+    /// <returns>A dictionary mapping each legend character to a HashSet of points representing its coordinates (Y, X) in the grid.</returns>
+    public static Dictionary<char, HashSet<Point>> MapLegends(char[] legends, string[] grid)
+    {
+        Dictionary<char,HashSet<Point>> ret = new Dictionary<char, HashSet<Point>>();
+        foreach (var legend in legends)
+            ret[legend] = [];
+
+        for (int i = 0; i < grid.Length; i++)
+        {
+            for (int j = 0; j < grid[i].Length; j++)
+            {
+                if (ret.TryGetValue(grid[i][j], out HashSet<Point>? value))
+                    value.Add(new Point { Y = i, X = j });
+            }
+        }
+        return ret;
+    }
     
     /// <summary>
     /// Maps all sets of four points that form squares in the given set of points.
@@ -58,5 +80,46 @@ public static class GridHelper
         }
         return squares;
     }
+    /// <summary>
+    /// Gets the neighbouring points of the specified point in the grid.
+    /// </summary>
+    /// <param name="p">The point for which to find neighbours.</param>
+    /// <param name="grid">The grid represented as an array of strings.</param>
+    /// <returns>A dictionary mapping direction indices (0: up, 1: right, 2: down, 3: left) to neighbouring points.</returns>
+    public static Dictionary<int, ValuePoint> GetNeighbours(Point p, string[] grid)
+    {
+        Dictionary<int, ValuePoint> neighbours = [];
+        int[] dY = [-1, 0, 1, 0];
+        int[] dX = [0, 1, 0, -1];
+        for (int i = 0; i < 4; i++)
+        {
+            int newY = p.Y + dY[i];
+            int newX = p.X + dX[i];
+            if (newY >= 0 && newY < grid.Length && newX >= 0 && newX < grid[newY].Length)
+                neighbours[i] = new ValuePoint { Point = new Point { Y = newY, X = newX }, Value = grid[newY][newX] };
+        }
+        return neighbours;
+    }
+    public static string[] GetGrid(Dictionary<char, HashSet<Point>> maps)
+    {
+        int maxY = maps.Values.SelectMany(v => v).Max(p => p.Y);
+        int maxX = maps.Values.SelectMany(v => v).Max(p => p.X);
+        string[] grid = new string[maxY + 1];
+        for (int i = 0; i <= maxY; i++)
+        {
+            char[] row = new char[maxX + 1];
+            for (int j = 0; j <= maxX; j++)
+                row[j] = '.';
+            grid[i] = new string(row);
+        }
+        foreach (var kvp in maps)
+        {
+            char c = kvp.Key;
+            foreach (var p in kvp.Value)
+                grid[p.Y] = grid[p.Y].Remove(p.X, 1).Insert(p.X, c.ToString());
+        }
+        return grid;
+    }
 }
 public readonly record struct Point(int Y, int X);
+public readonly record struct ValuePoint(Point Point, char Value);
